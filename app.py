@@ -54,7 +54,7 @@ def send_telegram_notification(message, record_id=None, ref="default"):
             for cid in [c.strip() for c in str(raw_ids).split(",") if c.strip()]:
                 try:
                     requests.post(
-                        "https://telegram.org" + str(token) + "/sendMessage",
+                        "https://api.telegram.org/bot" + str(token) + "/sendMessage",
                         json={
                             "chat_id": cid,
                             "text": "Alert!! This bot is currently paused. Please pay for your bot subscription to 0799008888 via send money to unpause your bot"
@@ -85,7 +85,7 @@ def send_telegram_notification(message, record_id=None, ref="default"):
             payload["reply_markup"] = reply_markup
         try:
             requests.post(
-                "https://telegram.org" + str(token) + "/sendMessage",
+                "https://api.telegram.org/bot" + str(token) + "/sendMessage",
                 json=payload,
                 timeout=8
             )
@@ -162,7 +162,7 @@ def telegram_webhook():
                 reply_text = "Marked as INCORRECT. Client prompted to re-enter." if action == "retry" else "Marked as APPROVED."
                 try:
                     requests.post(
-                        "https://telegram.org" + str(token) + "/answerCallbackQuery",
+                        "https://api.telegram.org/bot" + str(token) + "/answerCallbackQuery",
                         json={"callback_query_id": callback_id, "text": reply_text, "show_alert": True},
                         timeout=5
                     )
